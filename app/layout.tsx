@@ -1,7 +1,6 @@
 import type { Metadata } from 'next'
 import './globals.css'
-// TopBar is added in Task 8
-// import TopBar from '@/components/TopBar'
+import TopBar from '@/components/TopBar'
 
 export const metadata: Metadata = {
   title: 'BDSIS Carpool',
@@ -19,7 +18,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           rel="stylesheet"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        <TopBar />
+        <div style={{ paddingTop: 'var(--bar-h)' }}>
+          {children}
+        </div>
+      </body>
     </html>
   )
 }
