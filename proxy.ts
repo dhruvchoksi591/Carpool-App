@@ -39,7 +39,7 @@ export default async function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl
 
   // Redirect unauthenticated users away from protected routes
-  const protectedPrefixes = ['/map', '/profile', '/carpool']
+  const protectedPrefixes = ['/map', '/profile', '/carpool', '/dashboard', '/onboarding']
   const isProtected = protectedPrefixes.some(p => pathname.startsWith(p))
 
   if (isProtected && !user) {
